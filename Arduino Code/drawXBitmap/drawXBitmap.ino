@@ -217,6 +217,7 @@ void drawSprite() {
 void setup()
 {
   Serial.begin(115200);
+  Serial.setTxTimeoutMs(1); 
   Serial.println("Bitmap Display Test");
 
   tft.begin();               // Initialise the display
@@ -244,14 +245,17 @@ void setup()
 void loop()
 {
   if (Serial.available() > 0) {
+    Serial.println("Reading Bytes");
     digitalWrite(GREEN_LED_PIN, HIGH);
     green_led_on = true;
     handleSerial();
     green_led_time = millis();
   }
-  else if (green_led_on && millis() > green_led_time + 1000) {
-    digitalWrite(GREEN_LED_PIN, LOW);
-    green_led_on = false;
+  else if (green_led_on) {
+    if (millis() > green_led_time + 1000) {
+      digitalWrite(GREEN_LED_PIN, LOW);
+      green_led_on = false;
+    }
   }
 
   // Button Checker 
